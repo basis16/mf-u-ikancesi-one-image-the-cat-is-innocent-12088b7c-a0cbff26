@@ -199,10 +199,9 @@ def draw():
     pawprint(278, 762, 1.85, 16, FROSTING)
     pawprint(278, 762, 1.62, 16, CAKE_DEEP)
     pawprint(278, 762, 1.30, 16, CAKE_DARK)
-    # A fallen slice on the floor in front of the plate.
-    polygon([(66, 928), (176, 900), (190, 950), (84, 972)], INK)
-    polygon([(76, 928), (170, 906), (182, 944), (90, 962)], CAKE)
-    ellipse(130, 922, 48, 14, FROSTING, -13)
+    # Frosting smeared over the plate's rim where the paw climbed down.
+    ellipse(392, 866, 34, 15, FROSTING, 18)
+    ellipse(362, 884, 20, 10, FROSTING, 24)
 
     # ---------------------------------------------------------- the cat
     # Tail wrapped primly around the front of the base (drawn after the
@@ -239,7 +238,7 @@ def draw():
     ellipse(768, 934, 58, 36, INK)
     ellipse(768, 932, 50, 29, ORANGE)
     ellipse(608, 932, 50, 29, FROSTING)          # the guilty paw
-    capsule(608, 884, 608, 924, 39, FROSTING)    # frosting up the leg
+    capsule(608, 902, 608, 924, 39, FROSTING)    # frosting up the leg
     for x in (584, 608, 632):
         capsule(x, 916, x, 944, 4, INK)
     for x in (744, 768, 792):
@@ -253,10 +252,13 @@ def draw():
     # walk, from the cake plate straight to the frosting-coated paw.
     # Drawn over the floor and the base of the cat so the path is the
     # first thing the eye follows, even at thumbnail size.
-    trail = [(398, 922, -58), (462, 968, -66), (516, 926, -74),
-             (566, 972, -80)]
+    # Toes point in the direction of travel: away from the cake, east
+    # toward the cat, each print rotated a little more upright as the
+    # walk curves in to the guilty paw.
+    trail = [(372, 930, 62), (438, 972, 72), (498, 932, 80),
+             (552, 970, 86)]
     for x, y, rot in trail:
-        pawprint(x, y, 1.02, rot, WHITE)
+        pawprint(x, y, 0.98, rot, WHITE)
 
     # Ears.
     polygon([(540, 330), (512, 168), (662, 244)], INK)
